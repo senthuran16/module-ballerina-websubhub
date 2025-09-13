@@ -16,12 +16,9 @@
 
 import jmshub.common;
 
-import ballerina/os;
-import ballerinax/java.jms;
-
 # Server ID is is used to uniquely identify each server 
 # Each server must have a unique ID
-public configurable string serverId = os:getEnv("SERVER_ID") == "" ? "server-1" : os:getEnv("SERVER_ID");
+public configurable string serverId = ?;
 
 # The port that is used to start the hub
 public configurable int hubPort = 9000;
@@ -36,7 +33,11 @@ public configurable string websubEventsTopic = "websub-events";
 public configurable string websubEventsSnapshotTopic = "websub-events-snapshot";
 
 # Configurations related to the JMS provider connection
-public configurable jms:ConnectionConfiguration brokerConfig = ?;
+public configurable string broker_initialContextFactory = ?;
+public configurable string broker_providerUrl = ?;
+public configurable string broker_connectionFactoryName = ?;
+public configurable string? broker_username = ();
+public configurable string? broker_password = ();
 
 # The interval in which JMS consumers wait for new messages
 public configurable int pollingInterval = 10;
@@ -52,5 +53,12 @@ public configurable int messageDeliveryRetryCount = 3;
 
 # The message delivery timeout
 public configurable decimal messageDeliveryTimeout = 10;
+
+# The common configurations to be used with state-sync using pipe's
+public configurable common:StateSyncConfig stateSyncConfig = {
+    maxItemLimit: 10,
+    produceTimeout: 5.0,
+    consumeTimeout: 5.0
+};
 
 public final string constructedServerId = string `${serverId}-${common:generateRandomString()}`;

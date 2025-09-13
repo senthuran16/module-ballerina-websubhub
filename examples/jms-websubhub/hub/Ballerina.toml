@@ -13,7 +13,7 @@ artifactId="com.ibm.mq.allclient"
 version="9.4.0.10"
 
 [[platform.java17.dependency]]
-path="/<path-to>/fscontext.jar"
+path="/Users/wso2/Desktop/ballerina-websub/pack/ibmmq/jars/fscontext.jar"
 
 [[platform.java17.dependency]]
-path="/<path-to>/providerutil.jar"
+path="/Users/wso2/Desktop/ballerina-websub/pack/ibmmq/jars/providerutil.jar"

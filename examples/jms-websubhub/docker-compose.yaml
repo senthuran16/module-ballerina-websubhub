@@ -8,6 +8,16 @@ services:
       - LICENSE=accept
       - MQ_QMGR_NAME=BALLERINA_QM1
       - MQ_ADMIN_PASSWORD=password
+    volumes:
+      - ./mq-config.mqsc:/etc/mqm/config.mqsc
+    command: >
+      bash -c "
+      crtmqm BALLERINA_QM1 &&
+      strmqm BALLERINA_QM1 &&
+      echo 'Running MQSC config' &&
+      runmqsc BALLERINA_QM1 < /etc/mqm/config.mqsc &&
+      tail -f /dev/null
+      "
     healthcheck:
       test: ["CMD-SHELL", "chkmqstarted"]
       interval: 10s

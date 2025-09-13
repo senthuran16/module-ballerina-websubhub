@@ -18,7 +18,14 @@ import jmshub.config;
 
 import ballerinax/java.jms;
 
-final jms:Connection jmsConnection = check new (config:brokerConfig);
+jms:ConnectionConfiguration jmsCfg = {
+    initialContextFactory: config:broker_initialContextFactory,
+    providerUrl:           config:broker_providerUrl,
+    connectionFactoryName: config:broker_connectionFactoryName,
+    username:              config:broker_username,
+    password:              config:broker_password
+};
+final jms:Connection jmsConnection = check new (jmsCfg);
 
 # Producer which persist the current in-memory state of the Hub.
 public final jms:MessageProducer statePersistProducer = check createMessageProducer();
